@@ -1,6 +1,6 @@
 """Read-only periodic collector, no trading endpoints. UTC half-hour blocks."""
 import re
-import argparse, base64, collections, gzip, hashlib, json, os, random, sqlite3, time, urllib.request
+import argparse, base64, collections, gzip, hashlib, json, os, random, sqlite3, time, urllib.request, urllib.error
 from decimal import Decimal
 from pathlib import Path
 URL='wss://api.derivws.com/trading/v1/options/ws/public'
@@ -16,11 +16,31 @@ class Local:
 class D1:
  def __init__(self):
   if os.getenv('FREE_PLAN_CONFIRMED')!='yes': raise RuntimeError('Confirme plano gratuito antes de habilitar D1.')
-  a,d,t=[os.environ[k] for k in ('CF_ACCOUNT_ID','CF_DATABASE_ID','CF_D1_TOKEN')]
+  a,d,t=[os.environ[k].strip() for k in ('CF_ACCOUNT_ID','CF_DATABASE_ID','CF_D1_TOKEN')]
+  if not re.fullmatch(r'[0-9a-fA-F]{32}',a): raise RuntimeError('D1 account ID format invalid')
+  if not re.fullmatch(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}',d): raise RuntimeError('D1 database ID format invalid')
+  if not t or not re.fullmatch(r'[A-Za-z0-9_-]+',t): raise RuntimeError('D1 token format invalid (no secret printed)')
+  self.account=a
   self.url=f'https://api.cloudflare.com/client/v4/accounts/{a}/d1/database/{d}/query'; self.token=t
  def query(self,sql,params=()):
   req=urllib.request.Request(self.url,data=json.dumps({'sql':sql,'params':list(params)}).encode(),headers={'Authorization':'Bearer '+self.token,'Content-Type':'application/json'})
-  with urllib.request.urlopen(req,timeout=25) as res: r=json.load(res)
+  try:
+   with urllib.request.urlopen(req,timeout=25) as res: r=json.load(res)
+  except urllib.error.HTTPError as e:
+   codes=[]
+   try: codes=[x['code'] for x in json.load(e).get('errors',[]) if type(x.get('code')) is int]
+   except (ValueError,TypeError,AttributeError): pass
+   kind='account-token' if self.token.startswith('cfat_') else 'other-token-format'
+   verification='not-attempted'
+   if e.code in (401,403) and kind=='account-token':
+    try:
+     check=urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{self.account}/tokens/verify',headers={'Authorization':'Bearer '+self.token})
+     with urllib.request.urlopen(check,timeout=10) as res:
+      verified=json.load(res)
+      verification='active' if verified.get('success') and verified.get('result',{}).get('status')=='active' else 'not-active'
+    except urllib.error.HTTPError as v: verification=f'HTTP-{v.code}'
+    except (OSError,ValueError,TypeError,AttributeError): verification='unavailable'
+   raise RuntimeError(f'D1 HTTP {e.code}; error_codes={codes}; credential_type={kind}; verification={verification}') from None
   if not r.get('success') or not all(x.get('success') for x in r['result']): raise RuntimeError('D1 rejected query (check quota/configuration)')
   return r['result'][0].get('results',[])
 def normalize(msg,start):
