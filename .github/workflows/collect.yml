@@ -25,4 +25,4 @@ jobs:
           FREE_PLAN_CONFIRMED: ${{ vars.FREE_PLAN_CONFIRMED }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
-          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}

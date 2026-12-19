@@ -23,13 +23,13 @@ jobs:
           FREE_PLAN_CONFIRMED: ${{ vars.FREE_PLAN_CONFIRMED }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
-          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
       - run: python pipeline.py --source cloud --days 1
         env:
           FREE_PLAN_CONFIRMED: ${{ vars.FREE_PLAN_CONFIRMED }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
-          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
       - name: Resumo agregado (sem dados brutos)
         run: |
           python - <<'PY'
