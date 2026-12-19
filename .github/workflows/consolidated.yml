@@ -1,5 +1,7 @@
 name: Auditoria consolidada gratuita
 on:
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -8,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   audit:
-    if: github.event.repository.private == false && vars.FREE_PLAN_CONFIRMED == 'yes'
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main' && vars.FREE_PLAN_CONFIRMED == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

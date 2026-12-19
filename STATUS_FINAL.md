@@ -1,7 +1,13 @@
 # Relatório de entrega — Synthetic Intelligence Lab v1.2
 Data: 19/12/2026. Base: ZIP v1.1 fornecido pelo usuário. Escopo: pesquisa offline, coleta pública somente leitura; nenhuma aposta, credencial de corretora, contratação ou alteração de outro projeto.
 
-## Atualização operacional — 19/12/2026, 17:29 BRT
+## Atualização operacional — 19/12/2026, 17:34 BRT
+
+- [Execução coleta + publicação 50536326374](https://github.com/alefvia/Synthetic-Intelligence-Lab/actions/runs/50536326374): 111 testes aprovados; 108.000 ticks acumulados, 60 blocos, 21.600 ticks por mercado, 22,92% de cobertura de 24h, zero falhas e zero ausentes nos blocos persistidos. Janela encerrada em 17:30 BRT. Jobs collect e deploy concluídos com sucesso. Painel público conferido no navegador mostrando 108.000 ticks, sem dados brutos.
+- [Primeira auditoria consolidada real 50536458158](https://github.com/alefvia/Synthetic-Intelligence-Lab/actions/runs/50536458158) concluída: 99.000 ticks dentro das últimas 24h (diferentes dos 108.000 acumulados), 200 hipóteses INCONCLUSIVAS, 600 testes planejados, nenhum calculável por insuficiência de cobertura/amostra; 10 configurações de modelos disponíveis. Simulação de risco permanece fictícia. Não há vantagem preditiva ou estratégia validada. Os limites do motor impedem testes com cobertura inferior a 95% por período.
+- A fonte Pages foi efetivamente alterada para GitHub Actions; atualização após coleta bem-sucedida verificada no site. O painel conserva a última janela publicada e sinaliza atraso superior a 90 minutos. A auditoria consolidada foi programada para uma execução diária às 00:17 BRT (03:17 UTC); o disparo manual foi validado, o primeiro disparo diário ainda não foi observado. Os resultados da auditoria ficam no resumo da execução, não como recomendações de operação.
+
+## Atualização operacional anterior — 19/12/2026, 17:29 BRT
 
 - [Execução agendada 50535970621](https://github.com/alefvia/Synthetic-Intelligence-Lab/actions/runs/50535970621) concluída com sucesso, sem acionamento manual: 72.000 ticks reais, 40 blocos (14.400 ticks em oito blocos por mercado), 16,67% de cobertura das últimas 24h em cada mercado, zero falhas e zero ticks ausentes nos blocos gravados. 102 testes aprovados. A janela encerrou em 17:00 BRT.
 - Automação de publicação preparada: validação de agregados, rejeição de dados fictícios/falhas, artefato contendo exclusivamente index.html e status.json sanitizado, retenção de um dia e job separado de publicação Pages. A publicação automática depende de seleção de GitHub Actions como fonte e de execução confirmada. Sem dados brutos, chaves ou resultados financeiros. A seção de demonstração permanece fictícia.
