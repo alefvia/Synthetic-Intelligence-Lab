@@ -1,5 +1,6 @@
 """Publish only validated aggregate collection metadata, never ticks or secrets."""
 import argparse
+import hashlib
 import json
 import re
 from datetime import datetime, timezone, timedelta
@@ -142,9 +143,12 @@ def main():
         decision={"version":"1.4","source":dv.STUDY_SOURCE,"state":"BLOQUEADO"}
         print("::warning::Diagnóstico v1.4 indisponível ou rejeitado")
     page=dv.render(page,decision)
+    script = (args.template.parent / "decision.js").read_bytes()
+    version = hashlib.sha256(script).hexdigest()[:12]
+    page = page.replace('src="decision.js"', f'src="decision.js?v={version}"')
     # Refuse to package files from any pre-existing directory.
     args.out.mkdir(parents=True, exist_ok=False)
-    (args.out / "decision.js").write_bytes((args.template.parent / "decision.js").read_bytes())
+    (args.out / "decision.js").write_bytes(script)
     (args.out / "decision_status.json").write_text(json.dumps(decision,ensure_ascii=False),encoding="utf-8")
     (args.out / "index.html").write_text(page, encoding="utf-8")
     (args.out / "status.json").write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
