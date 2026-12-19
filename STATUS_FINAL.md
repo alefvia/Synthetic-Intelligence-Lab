@@ -1,7 +1,12 @@
 # Relatório de entrega — Synthetic Intelligence Lab v1.2
 Data: 19/12/2026. Base: ZIP v1.1 fornecido pelo usuário. Escopo: pesquisa offline, coleta pública somente leitura; nenhuma aposta, credencial de corretora, contratação ou alteração de outro projeto.
 
-## Atualização operacional — 19/12/2026, 17:21 BRT
+## Atualização operacional — 19/12/2026, 17:29 BRT
+
+- [Execução agendada 50535970621](https://github.com/alefvia/Synthetic-Intelligence-Lab/actions/runs/50535970621) concluída com sucesso, sem acionamento manual: 72.000 ticks reais, 40 blocos (14.400 ticks em oito blocos por mercado), 16,67% de cobertura das últimas 24h em cada mercado, zero falhas e zero ticks ausentes nos blocos gravados. 102 testes aprovados. A janela encerrou em 17:00 BRT.
+- Automação de publicação preparada: validação de agregados, rejeição de dados fictícios/falhas, artefato contendo exclusivamente index.html e status.json sanitizado, retenção de um dia e job separado de publicação Pages. A publicação automática depende de seleção de GitHub Actions como fonte e de execução confirmada. Sem dados brutos, chaves ou resultados financeiros. A seção de demonstração permanece fictícia.
+
+## Atualização operacional anterior — 19/12/2026, 17:21 BRT
 
 - Repositório público e painel HTTPS no GitHub Pages: https://alefvia.github.io/Synthetic-Intelligence-Lab/
 - Workers Free confirmado no painel Cloudflare; sem método de pagamento cadastrado. Banco dedicado `synthetic-lab` criado; teto conservador do coletor: 250 MB de payload.

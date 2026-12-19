@@ -1,0 +1,43 @@
+{
+  "source": "API PUBLICA - coleta historica",
+  "end_utc_epoch": 1797710400,
+  "run_id": "50535970621",
+  "markets": [
+    {
+      "symbol": "1HZ10V",
+      "blocks": 8,
+      "ticks": 14400,
+      "missing": 0,
+      "coverage_24h": 16.67
+    },
+    {
+      "symbol": "1HZ25V",
+      "blocks": 8,
+      "ticks": 14400,
+      "missing": 0,
+      "coverage_24h": 16.67
+    },
+    {
+      "symbol": "1HZ50V",
+      "blocks": 8,
+      "ticks": 14400,
+      "missing": 0,
+      "coverage_24h": 16.67
+    },
+    {
+      "symbol": "1HZ75V",
+      "blocks": 8,
+      "ticks": 14400,
+      "missing": 0,
+      "coverage_24h": 16.67
+    },
+    {
+      "symbol": "1HZ100V",
+      "blocks": 8,
+      "ticks": 14400,
+      "missing": 0,
+      "coverage_24h": 16.67
+    }
+  ],
+  "errors_count": 0
+}

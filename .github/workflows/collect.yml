@@ -10,7 +10,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.event.repository.private == false && vars.FREE_PLAN_CONFIRMED == 'yes'
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main' && vars.FREE_PLAN_CONFIRMED == 'yes'
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -26,3 +29,27 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
           CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
+      - name: Gerar painel somente com agregados validados
+        run: python publish_status.py --run-id "$GITHUB_RUN_ID"
+      - name: Preparar Pages
+        uses: actions/configure-pages@v5
+      - name: Empacotar somente o painel e resumo
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public_site
+          retention-days: 1
+  deploy:
+    needs: collect
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar resumo no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
