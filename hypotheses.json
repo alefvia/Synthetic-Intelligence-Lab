@@ -1,0 +1,1408 @@
+{
+  "version": "1.0",
+  "sha256": "b38d973e377468700b7c84713fd11d074c899dfe611f96b7f95bfc8c5e8f26da",
+  "count": 200,
+  "hypotheses": [
+    {
+      "id": "1HZ10V:digit:0",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "0",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:digit:1",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:digit:2",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:digit:3",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:digit:4",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:digit:5",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:digit:6",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:digit:7",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:digit:8",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:digit:9",
+      "symbol": "1HZ10V",
+      "kind": "digit",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:parity:even",
+      "symbol": "1HZ10V",
+      "kind": "parity",
+      "parameter": "even",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:global:uniformity",
+      "symbol": "1HZ10V",
+      "kind": "global",
+      "parameter": "uniformity",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:pairs:independence",
+      "symbol": "1HZ10V",
+      "kind": "pairs",
+      "parameter": "independence",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:1",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:2",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:3",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:4",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:5",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:6",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:7",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:8",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:9",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_equality:10",
+      "symbol": "1HZ10V",
+      "kind": "lag_equality",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:1",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:2",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:3",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:4",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:5",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:6",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:7",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:8",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:9",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:lag_parity_agreement:10",
+      "symbol": "1HZ10V",
+      "kind": "lag_parity_agreement",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:threshold:1",
+      "symbol": "1HZ10V",
+      "kind": "threshold",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:threshold:2",
+      "symbol": "1HZ10V",
+      "kind": "threshold",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:threshold:3",
+      "symbol": "1HZ10V",
+      "kind": "threshold",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:threshold:4",
+      "symbol": "1HZ10V",
+      "kind": "threshold",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:threshold:5",
+      "symbol": "1HZ10V",
+      "kind": "threshold",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:threshold:6",
+      "symbol": "1HZ10V",
+      "kind": "threshold",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ10V:threshold:7",
+      "symbol": "1HZ10V",
+      "kind": "threshold",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:0",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "0",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:1",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:2",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:3",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:4",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:5",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:6",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:7",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:8",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:digit:9",
+      "symbol": "1HZ25V",
+      "kind": "digit",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:parity:even",
+      "symbol": "1HZ25V",
+      "kind": "parity",
+      "parameter": "even",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:global:uniformity",
+      "symbol": "1HZ25V",
+      "kind": "global",
+      "parameter": "uniformity",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:pairs:independence",
+      "symbol": "1HZ25V",
+      "kind": "pairs",
+      "parameter": "independence",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:1",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:2",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:3",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:4",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:5",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:6",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:7",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:8",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:9",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_equality:10",
+      "symbol": "1HZ25V",
+      "kind": "lag_equality",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:1",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:2",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:3",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:4",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:5",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:6",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:7",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:8",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:9",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:lag_parity_agreement:10",
+      "symbol": "1HZ25V",
+      "kind": "lag_parity_agreement",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:threshold:1",
+      "symbol": "1HZ25V",
+      "kind": "threshold",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:threshold:2",
+      "symbol": "1HZ25V",
+      "kind": "threshold",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:threshold:3",
+      "symbol": "1HZ25V",
+      "kind": "threshold",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:threshold:4",
+      "symbol": "1HZ25V",
+      "kind": "threshold",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:threshold:5",
+      "symbol": "1HZ25V",
+      "kind": "threshold",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:threshold:6",
+      "symbol": "1HZ25V",
+      "kind": "threshold",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ25V:threshold:7",
+      "symbol": "1HZ25V",
+      "kind": "threshold",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:0",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "0",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:1",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:2",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:3",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:4",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:5",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:6",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:7",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:8",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:digit:9",
+      "symbol": "1HZ50V",
+      "kind": "digit",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:parity:even",
+      "symbol": "1HZ50V",
+      "kind": "parity",
+      "parameter": "even",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:global:uniformity",
+      "symbol": "1HZ50V",
+      "kind": "global",
+      "parameter": "uniformity",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:pairs:independence",
+      "symbol": "1HZ50V",
+      "kind": "pairs",
+      "parameter": "independence",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:1",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:2",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:3",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:4",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:5",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:6",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:7",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:8",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:9",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_equality:10",
+      "symbol": "1HZ50V",
+      "kind": "lag_equality",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:1",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:2",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:3",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:4",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:5",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:6",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:7",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:8",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:9",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:lag_parity_agreement:10",
+      "symbol": "1HZ50V",
+      "kind": "lag_parity_agreement",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:threshold:1",
+      "symbol": "1HZ50V",
+      "kind": "threshold",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:threshold:2",
+      "symbol": "1HZ50V",
+      "kind": "threshold",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:threshold:3",
+      "symbol": "1HZ50V",
+      "kind": "threshold",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:threshold:4",
+      "symbol": "1HZ50V",
+      "kind": "threshold",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:threshold:5",
+      "symbol": "1HZ50V",
+      "kind": "threshold",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:threshold:6",
+      "symbol": "1HZ50V",
+      "kind": "threshold",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ50V:threshold:7",
+      "symbol": "1HZ50V",
+      "kind": "threshold",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:0",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "0",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:1",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:2",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:3",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:4",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:5",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:6",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:7",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:8",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:digit:9",
+      "symbol": "1HZ75V",
+      "kind": "digit",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:parity:even",
+      "symbol": "1HZ75V",
+      "kind": "parity",
+      "parameter": "even",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:global:uniformity",
+      "symbol": "1HZ75V",
+      "kind": "global",
+      "parameter": "uniformity",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:pairs:independence",
+      "symbol": "1HZ75V",
+      "kind": "pairs",
+      "parameter": "independence",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:1",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:2",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:3",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:4",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:5",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:6",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:7",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:8",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:9",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_equality:10",
+      "symbol": "1HZ75V",
+      "kind": "lag_equality",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:1",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:2",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:3",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:4",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:5",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:6",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:7",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:8",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:9",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:lag_parity_agreement:10",
+      "symbol": "1HZ75V",
+      "kind": "lag_parity_agreement",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:threshold:1",
+      "symbol": "1HZ75V",
+      "kind": "threshold",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:threshold:2",
+      "symbol": "1HZ75V",
+      "kind": "threshold",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:threshold:3",
+      "symbol": "1HZ75V",
+      "kind": "threshold",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:threshold:4",
+      "symbol": "1HZ75V",
+      "kind": "threshold",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:threshold:5",
+      "symbol": "1HZ75V",
+      "kind": "threshold",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:threshold:6",
+      "symbol": "1HZ75V",
+      "kind": "threshold",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ75V:threshold:7",
+      "symbol": "1HZ75V",
+      "kind": "threshold",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:0",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "0",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:1",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:2",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:3",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:4",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:5",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:6",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:7",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:8",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:digit:9",
+      "symbol": "1HZ100V",
+      "kind": "digit",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:parity:even",
+      "symbol": "1HZ100V",
+      "kind": "parity",
+      "parameter": "even",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:global:uniformity",
+      "symbol": "1HZ100V",
+      "kind": "global",
+      "parameter": "uniformity",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:pairs:independence",
+      "symbol": "1HZ100V",
+      "kind": "pairs",
+      "parameter": "independence",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:1",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:2",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:3",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:4",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:5",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:6",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:7",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:8",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:9",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_equality:10",
+      "symbol": "1HZ100V",
+      "kind": "lag_equality",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:1",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:2",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:3",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:4",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:5",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:6",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:7",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:8",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "8",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:9",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "9",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:lag_parity_agreement:10",
+      "symbol": "1HZ100V",
+      "kind": "lag_parity_agreement",
+      "parameter": "10",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:threshold:1",
+      "symbol": "1HZ100V",
+      "kind": "threshold",
+      "parameter": "1",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:threshold:2",
+      "symbol": "1HZ100V",
+      "kind": "threshold",
+      "parameter": "2",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:threshold:3",
+      "symbol": "1HZ100V",
+      "kind": "threshold",
+      "parameter": "3",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:threshold:4",
+      "symbol": "1HZ100V",
+      "kind": "threshold",
+      "parameter": "4",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:threshold:5",
+      "symbol": "1HZ100V",
+      "kind": "threshold",
+      "parameter": "5",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:threshold:6",
+      "symbol": "1HZ100V",
+      "kind": "threshold",
+      "parameter": "6",
+      "status": "implemented_in_audit"
+    },
+    {
+      "id": "1HZ100V:threshold:7",
+      "symbol": "1HZ100V",
+      "kind": "threshold",
+      "parameter": "7",
+      "status": "implemented_in_audit"
+    }
+  ],
+  "warning": "Catalogo descritivo. Testes aproximados sob referencia IID uniforme. Nao representa previsao ou retorno."
+}

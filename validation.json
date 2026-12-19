@@ -1,0 +1,70 @@
+{
+  "source": "FICTICIO",
+  "seed": 123,
+  "ticks_per_period": 5000,
+  "tests_per_replication": 120,
+  "periods_per_replication": 3,
+  "total_ticks": 1350000,
+  "results": {
+    "uniforme": {
+      "replications": 30,
+      "replications_with_detection": 0,
+      "detections_by_test": {}
+    },
+    "vies_artificial": {
+      "replications": 30,
+      "replications_with_detection": 30,
+      "detections_by_test": {
+        "Digito 0": 30,
+        "Digito 1": 30,
+        "Digito 2": 30,
+        "Digito 3": 30,
+        "Digito 4": 30,
+        "Digito 5": 30,
+        "Digito 6": 30,
+        "Digito 7": 30,
+        "Digito 8": 30,
+        "Digito 9": 30,
+        "Paridade": 30,
+        "Uniformidade global": 30,
+        "Igualdade lag 1": 30,
+        "Igualdade lag 2": 30,
+        "Igualdade lag 3": 30,
+        "Igualdade lag 4": 30,
+        "Igualdade lag 5": 30,
+        "Igualdade lag 6": 30,
+        "Igualdade lag 7": 30,
+        "Igualdade lag 8": 30,
+        "Igualdade lag 9": 30,
+        "Igualdade lag 10": 30,
+        "Paridade lag 1": 30,
+        "Paridade lag 2": 30,
+        "Paridade lag 3": 30,
+        "Paridade lag 4": 30,
+        "Paridade lag 5": 30,
+        "Paridade lag 6": 30,
+        "Paridade lag 7": 30,
+        "Paridade lag 8": 30,
+        "Paridade lag 9": 30,
+        "Paridade lag 10": 30,
+        "Digito abaixo de 1": 30,
+        "Digito abaixo de 2": 30,
+        "Digito abaixo de 3": 30,
+        "Digito abaixo de 4": 30,
+        "Digito abaixo de 5": 30,
+        "Digito abaixo de 6": 30,
+        "Digito abaixo de 7": 30
+      }
+    },
+    "dependencia_artificial": {
+      "replications": 30,
+      "replications_with_detection": 30,
+      "detections_by_test": {
+        "Independencia de pares": 30,
+        "Igualdade lag 1": 30,
+        "Paridade lag 1": 30
+      }
+    }
+  },
+  "warning": "Controles sintéticos de um mercado por repetição. Não estimam taxas de erro reais da fonte; dependência pode invalidar p-valores marginais."
+}

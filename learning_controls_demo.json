@@ -1,0 +1,250 @@
+{
+  "source": "FICTICIO - controles gerados",
+  "seed": 702,
+  "total_ticks": 216000,
+  "bounds": [
+    0,
+    32400,
+    43200,
+    54000
+  ],
+  "markets": {
+    "IID uniforme": {
+      "state": "SEM GANHO CONTEXTUAL REPLICADO",
+      "quality": [
+        {
+          "ticks": 32400,
+          "coverage": 1.0,
+          "examples": 32398
+        },
+        {
+          "ticks": 10800,
+          "coverage": 1.0,
+          "examples": 10798
+        },
+        {
+          "ticks": 10800,
+          "coverage": 1.0,
+          "examples": 10798
+        }
+      ],
+      "selected_on_validation": "uniforme",
+      "validation": {
+        "uniforme": {
+          "log_loss": 2.302585092994327,
+          "brier": 0.8999999999998166
+        },
+        "marginal": {
+          "log_loss": 2.3028804614377414,
+          "brier": 0.9000596501792656
+        },
+        "contexto_1": {
+          "log_loss": 2.303965038841932,
+          "brier": 0.9002704892770814
+        },
+        "contexto_2": {
+          "log_loss": 2.315289444794491,
+          "brier": 0.9024780387218375
+        },
+        "paridade_1": {
+          "log_loss": 2.302904038415368,
+          "brier": 0.9000652804472081
+        }
+      },
+      "final": {
+        "uniforme": {
+          "log_loss": 2.302585092994327,
+          "brier": 0.8999999999998166
+        },
+        "marginal": {
+          "log_loss": 2.302745352616467,
+          "brier": 0.9000323484796756
+        }
+      },
+      "final_gain_vs_marginal": 0.0001602596221399466,
+      "validation_gain_vs_marginal": 0.00029536844341437885,
+      "eligible_final_blocks": 6,
+      "positive_final_blocks": 4
+    },
+    "IID com vies marginal": {
+      "state": "SEM GANHO CONTEXTUAL REPLICADO",
+      "quality": [
+        {
+          "ticks": 32400,
+          "coverage": 1.0,
+          "examples": 32398
+        },
+        {
+          "ticks": 10800,
+          "coverage": 1.0,
+          "examples": 10798
+        },
+        {
+          "ticks": 10800,
+          "coverage": 1.0,
+          "examples": 10798
+        }
+      ],
+      "selected_on_validation": "marginal",
+      "validation": {
+        "uniforme": {
+          "log_loss": 2.302585092994327,
+          "brier": 0.8999999999998166
+        },
+        "marginal": {
+          "log_loss": 1.9585762144612784,
+          "brier": 0.7876009814019792
+        },
+        "contexto_1": {
+          "log_loss": 1.9598752159138384,
+          "brier": 0.787895680308992
+        },
+        "contexto_2": {
+          "log_loss": 1.9678054336897277,
+          "brier": 0.789017697442327
+        },
+        "paridade_1": {
+          "log_loss": 1.9587059692506175,
+          "brier": 0.7876205191508368
+        }
+      },
+      "final": {
+        "uniforme": {
+          "log_loss": 2.302585092994327,
+          "brier": 0.8999999999998166
+        },
+        "marginal": {
+          "log_loss": 1.9527916637617093,
+          "brier": 0.7854395635123033
+        }
+      },
+      "final_gain_vs_marginal": 0.0,
+      "validation_gain_vs_marginal": 0.0,
+      "eligible_final_blocks": 6,
+      "positive_final_blocks": 0
+    },
+    "Dependencia artificial estavel": {
+      "state": "GANHO DESCRITIVO - investigar",
+      "quality": [
+        {
+          "ticks": 32400,
+          "coverage": 1.0,
+          "examples": 32398
+        },
+        {
+          "ticks": 10800,
+          "coverage": 1.0,
+          "examples": 10798
+        },
+        {
+          "ticks": 10800,
+          "coverage": 1.0,
+          "examples": 10798
+        }
+      ],
+      "selected_on_validation": "contexto_1",
+      "validation": {
+        "uniforme": {
+          "log_loss": 2.302585092994327,
+          "brier": 0.8999999999998166
+        },
+        "marginal": {
+          "log_loss": 2.3034627289214415,
+          "brier": 0.9001693619217563
+        },
+        "contexto_1": {
+          "log_loss": 1.3193162175140134,
+          "brier": 0.521417665438081
+        },
+        "contexto_2": {
+          "log_loss": 1.3423260518045035,
+          "brier": 0.5337486408550984
+        },
+        "paridade_1": {
+          "log_loss": 2.0733340834388994,
+          "brier": 0.8578666682974609
+        }
+      },
+      "final": {
+        "uniforme": {
+          "log_loss": 2.302585092994327,
+          "brier": 0.8999999999998166
+        },
+        "marginal": {
+          "log_loss": 2.3036065659197225,
+          "brier": 0.9001940631873175
+        },
+        "contexto_1": {
+          "log_loss": 1.325761589615989,
+          "brier": 0.5240715428666218
+        }
+      },
+      "final_gain_vs_marginal": 0.9778449763037336,
+      "validation_gain_vs_marginal": 0.9841465114074281,
+      "eligible_final_blocks": 6,
+      "positive_final_blocks": 6
+    },
+    "Dependencia que desaparece": {
+      "state": "SEM GANHO CONTEXTUAL REPLICADO",
+      "quality": [
+        {
+          "ticks": 32400,
+          "coverage": 1.0,
+          "examples": 32398
+        },
+        {
+          "ticks": 10800,
+          "coverage": 1.0,
+          "examples": 10798
+        },
+        {
+          "ticks": 10800,
+          "coverage": 1.0,
+          "examples": 10798
+        }
+      ],
+      "selected_on_validation": "contexto_1",
+      "validation": {
+        "uniforme": {
+          "log_loss": 2.302585092994327,
+          "brier": 0.8999999999998166
+        },
+        "marginal": {
+          "log_loss": 2.303550704941153,
+          "brier": 0.9001924537096706
+        },
+        "contexto_1": {
+          "log_loss": 1.3233328338119321,
+          "brier": 0.5229211272002209
+        },
+        "contexto_2": {
+          "log_loss": 1.3459972410751126,
+          "brier": 0.5345268476566559
+        },
+        "paridade_1": {
+          "log_loss": 2.0756166485861614,
+          "brier": 0.8583258770678868
+        }
+      },
+      "final": {
+        "uniforme": {
+          "log_loss": 2.302585092994327,
+          "brier": 0.8999999999998166
+        },
+        "marginal": {
+          "log_loss": 2.3026083890260307,
+          "brier": 0.9000045023400616
+        },
+        "contexto_1": {
+          "log_loss": 3.035594996889824,
+          "brier": 1.2698949029889592
+        }
+      },
+      "final_gain_vs_marginal": -0.7329866078637934,
+      "validation_gain_vs_marginal": 0.9802178711292209,
+      "eligible_final_blocks": 6,
+      "positive_final_blocks": 0
+    }
+  },
+  "warning": "Comparação exploratória agregada. Não há teste de significância nem garantia de generalização. Blocos podem ser dependentes. Não reutilize o período final para ajustar modelos. Nenhuma cotação de contrato, sinal ou ordem é produzida."
+}

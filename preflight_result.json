@@ -1,0 +1,8 @@
+{
+  "network_dns": false,
+  "websocket_installed": false,
+  "cloud_config_complete": false,
+  "api": {},
+  "dns_error": "gaierror",
+  "api_status": "BLOCKED - DNS ou dependencia ausente"
+}

@@ -1,0 +1,13 @@
+{
+  "version": "1.2",
+  "source": "FICTICIO - controle gerado",
+  "ticks": 432000,
+  "hypotheses": 200,
+  "planned_tests": 600,
+  "available_tests": 600,
+  "states": {
+    "SEM EVIDENCIA REPLICADA": 200
+  },
+  "model_count": 10,
+  "risk_source": "FICTICIO IID"
+}

@@ -1,0 +1,38 @@
+name: Auditoria estatistica gratuita
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: synthetic-research-collector
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.event.repository.private == false && vars.FREE_PLAN_CONFIRMED == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python research.py --source cloud --days 1
+        env:
+          FREE_PLAN_CONFIRMED: ${{ vars.FREE_PLAN_CONFIRMED }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN }}
+      - name: Publicar apenas cobertura e totais agregados
+        run: |
+          python - <<'PY'
+          import collections,json,os
+          r=json.load(open('research.json'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## Auditoria exploratória — sem operações financeiras\n')
+              f.write(f"Testes planejados: {r['planned_tests']}\n\n")
+              for k,v in collections.Counter(c['state'] for c in r['conclusions']).items(): f.write(f'- {k}: {v}\n')
+              f.write('\n| Mercado | Período | Ticks | Cobertura |\n|---|---|---:|---:|\n')
+              for m in r['markets']:
+                  for p in m['periods']: f.write(f"| {m['symbol']} | {p['label']} | {p['n']} | {p['coverage']:.1%} |\n")
+          PY

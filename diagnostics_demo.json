@@ -1,0 +1,44 @@
+{
+  "source": "FICTICIO",
+  "complete": {
+    "ticks": 86400,
+    "coverage": 1.0,
+    "missing": 0,
+    "gaps": 0,
+    "longest_gap": 0,
+    "entropy_bits": 3.3218806050094267,
+    "counts": [
+      8610,
+      8641,
+      8748,
+      8642,
+      8721,
+      8677,
+      8702,
+      8590,
+      8531,
+      8538
+    ]
+  },
+  "interrupted": {
+    "ticks": 85400,
+    "coverage": 0.9884259259259259,
+    "missing": 1000,
+    "gaps": 1,
+    "longest_gap": 1000,
+    "entropy_bits": 3.3218736176509798,
+    "counts": [
+      8492,
+      8551,
+      8645,
+      8531,
+      8628,
+      8593,
+      8607,
+      8493,
+      8424,
+      8436
+    ]
+  },
+  "warning": "Entropia marginal nao demonstra independencia ou previsibilidade."
+}

@@ -1,0 +1,35 @@
+name: Comparacao experimental gratuita
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: synthetic-research-collector
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event.repository.private == false && vars.FREE_PLAN_CONFIRMED == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python learning.py --source cloud --days 1
+        env:
+          FREE_PLAN_CONFIRMED: ${{ vars.FREE_PLAN_CONFIRMED }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN }}
+      - name: Publicar somente resumo agregado
+        run: |
+          python - <<'PY'
+          import collections,json,os
+          r=json.load(open('learning.json'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## Comparação exploratória de modelos (sem operações)\n\n')
+              for k,v in collections.Counter(m['state'] for m in r['markets'].values()).items(): f.write(f'- {k}: {v}\n')
+              f.write('\nNenhum dado bruto ou probabilidade individual publicado.\n')
+          PY
