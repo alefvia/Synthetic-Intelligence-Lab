@@ -22,7 +22,7 @@ const verdicts={
  AUDITORIA_PENDENTE:['Auditoria pendente','A cobertura já permite testar. Falta uma auditoria recente.'],
  AUDITORIA_INCONCLUSIVA:['Auditoria inconclusiva','A última análise ainda não permitiu comparar as três etapas.'],
  INVESTIGAR_EVIDENCIA:['Há um resultado para investigar','Repita o teste em outro período antes de atribuir valor ao padrão. Uma diferença estatística pode desaparecer.'],
- SEM_VANTAGEM_DEMONSTRADA:['Sem vantagem demonstrada','A auditoria não encontrou um padrão replicado que justifique mudar a hipótese de referência.']
+ SEM_VANTAGEM_DEMONSTRADA:['Sem vantagem demonstrada','Nenhum padrão se repetiu nos três períodos com a evidência exigida. Os dados não sustentam uma entrada.']
 };
 const models={'INCONCLUSIVO - cobertura/amostra':'Dados insuficientes para comparar modelos.','SEM GANHO CONTEXTUAL REPLICADO':'Os modelos de contexto não mostraram melhora consistente.','GANHO DESCRITIVO - investigar':'Houve melhora descritiva no modelo. Falta confirmação em dados novos.','GANHO INSTAVEL/AMOSTRA DE BLOCOS INSUFICIENTE':'A melhora foi instável ou havia poucos blocos.'};
 const periodOk=p=>p.ticks>=1000&&p.coverage_bp>=9500;
@@ -49,8 +49,8 @@ function historyView(){
  const rows=market.history.filter(r=>r.kind===$('kind').value).sort((a,b)=>a.day-b.day);
  const sum=k=>rows.reduce((a,r)=>a+r[k],0);
  const n=sum('n'),hits=sum('hits'),c=sum('cost');
- cards('historyMetrics',[['Comparações',n],['Acertos / erros',n?hits+' / '+(n-hits):'—'],['Frequência observada',n?pct(100*hits/n):'—'],['Saldo fictício',n?fmt(sum('net')/1e6)+' un.':'—']]);
- text('histRes',n?'Resultado didático de '+pct(100*sum('net')/c)+' sobre o custo simulado. A amostra não comprova rentabilidade.':'Ainda não há propostas com dados posteriores suficientes para esta regra.');
+ cards('historyMetrics',[['Comparações',n],['Acertos / erros',n?hits+' / '+(n-hits):'—'],['Frequência observada',n>=30?pct(100*hits/n):'—'],['Saldo fictício',n?fmt(sum('net')/1e6)+' un.':'—']]);
+ text('histRes',n>0&&n<30?'Amostra pequena. Mostramos as contagens até reunir 30 comparações. Esse limite de exibição não garante confiabilidade.':n?'Resultado didático de '+pct(100*sum('net')/c)+' sobre o custo simulado. A amostra não comprova rentabilidade.':'Ainda não há propostas com dados posteriores suficientes para esta regra.');
  if(!n){$('historyRows').replaceChildren();return}
  table('historyRows',['Dia (BRT)','Amostras','Acertos','Saldo fictício'],rows.map(r=>[new Date(r.day*86400000).toLocaleDateString('pt-BR',{timeZone:'UTC'}),r.n,r.hits,fmt(r.net/1e6)+' un.']));
 }
@@ -75,7 +75,7 @@ function selectMarket(){
  const a=market.audit,q=market.quotes;
  const ticks=market.periods.reduce((n,p)=>n+p.ticks,0);
  cards('summary',[['Cobertura em 24h',pct(ticks/864)],['Propostas em 24h',q.quotes],['Acertos para empatar',bp(q.break_even_bp)],['Resultado se acertar 50%',bp(q.neutral_bp)]]);
- text('interpret',q.quotes?'Com o pagamento médio, acertar '+bp(q.break_even_bp)+' seria suficiente apenas para empatar em teoria. A taxa de acerto futura é desconhecida. '+q.matched+' propostas foram pareadas em '+q.targets+' instantes distintos.':'Sem preços recentes para calcular o equilíbrio.');
+ text('interpret',q.quotes?'Com o pagamento médio, acertar '+bp(q.break_even_bp)+' seria suficiente apenas para empatar em teoria. A taxa de acerto futura é desconhecida. '+q.matched+(q.matched===1?' proposta foi pareada em ':' propostas foram pareadas em ')+q.targets+(q.targets===1?' instante distinto.':' instantes distintos.'):'Sem preços recentes para calcular o equilíbrio.');
  text('end','Janela encerrada em '+date(data.window_end));
  $('periods').replaceChildren();
  for(const p of market.periods){

@@ -34,6 +34,8 @@ with tempfile.TemporaryDirectory() as tmp:
    assert p.locator('#research').is_visible(),errors
    assert '51,81%' in p.inner_text('#summary')
    assert '0,93' in p.inner_text('#historyMetrics')
+   assert '100,00%' not in p.inner_text('#historyMetrics')
+   assert 'Amostra pequena' in p.inner_text('#histRes')
    p.select_option('#kind','DIGITODD')
    assert '-1,00' in p.inner_text('#historyMetrics')
    p.click('#use')
