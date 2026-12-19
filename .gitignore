@@ -1,0 +1,13 @@
+*.sqlite*
+status.json
+__pycache__/
+.env
+research.json
+research.html
+simulation.json
+validation.json
+
+learning.json
+learning.html
+output/
+output_demo/
