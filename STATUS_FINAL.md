@@ -1,6 +1,18 @@
 # Relatório de entrega — Synthetic Intelligence Lab v1.2
 Data: 19/12/2026. Base: ZIP v1.1 fornecido pelo usuário. Escopo: pesquisa offline, coleta pública somente leitura; nenhuma aposta, credencial de corretora, contratação ou alteração de outro projeto.
 
+## Atualização operacional — 19/12/2026, 17:21 BRT
+
+- Repositório público e painel HTTPS no GitHub Pages: https://alefvia.github.io/Synthetic-Intelligence-Lab/
+- Workers Free confirmado no painel Cloudflare; sem método de pagamento cadastrado. Banco dedicado `synthetic-lab` criado; teto conservador do coletor: 250 MB de payload.
+- Primeira coleta D1 concluída com sucesso em [execução 50535136377](https://github.com/alefvia/Synthetic-Intelligence-Lab/actions/runs/50535136377), commit `8e8bef9`, job 155930206260: 102/102 testes aprovados, 36.000 ticks reais em 20 blocos, 7.200 por mercado, zero erros retornados. Consulta SQL independente no D1 confirmou as mesmas cinco contagens e zero ausentes nos blocos gravados.
+- Cobertura da janela de 24h: 8,33% por mercado. Isso não significa 24h completas; aguardar coleta incremental antes de análise real. A referência do painel de estratégias continua fictícia; não há estratégia validada nem promessa de retorno.
+- Agendamento configurado (minutos 7 e 37 UTC, sujeito à fila do GitHub). `FREE_PLAN_CONFIRMED=yes`. O primeiro teste manual foi bem-sucedido; execução agendada subsequente ainda não observada nesta atualização.
+- A credencial D1 Write é limitada à categoria D1, mas no nível da conta, não de banco individual; a validade selecionada é 90 dias (19/03/2027). Os quatro workflows referenciam o secret `CF_D1_TOKEN_V2`; o secret anterior foi invalidado e não é mais referenciado. Nunca publicar chaves ou ticks brutos.
+- Nenhum serviço pago contratado, nenhuma operação financeira, nenhum outro projeto alterado.
+
+Os registros abaixo são evidências históricas do pacote offline e não substituem esta atualização operacional.
+
 ## Evidências da execução
 - 72 testes originais reproduzidos antes das alterações.
 - 100 testes automatizados aprovados após a consolidação (28 adicionais).

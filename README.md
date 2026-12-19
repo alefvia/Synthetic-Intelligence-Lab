@@ -1,3 +1,7 @@
+# Synthetic Intelligence Lab v1.2 — status operacional
+
+**Primeira coleta real concluída:** 36.000 ticks persistidos no D1, 102 testes aprovados. Veja o [relatório operacional](STATUS_FINAL.md), a [execução verificada](https://github.com/alefvia/Synthetic-Intelligence-Lab/actions/runs/50535136377) e o [painel público](https://alefvia.github.io/Synthetic-Intelligence-Lab/). O painel apresenta um retrato agregado da implantação e demonstrações fictícias explicitamente identificadas; não é um stream de cotações. Consulte [ATIVACAO.md](ATIVACAO.md) para a configuração atual. As instruções abaixo são o histórico das versões anteriores.
+
 # Synthetic Intelligence Lab v0.4 — pesquisa sem mensalidade
 
 Coletor histórico de dados públicos, não executa ordens nem solicita credenciais da Deriv. A versão anterior permanece independente. O projeto é experimental, não comprova vantagem estatística.
