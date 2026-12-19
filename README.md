@@ -1,3 +1,11 @@
+# Synthetic Intelligence Lab v1.4
+
+[Abrir painel](https://alefvia.github.io/Synthetic-Intelligence-Lab/) · [Como interpretar o diagnóstico](DECISION.md)
+
+Escolha o mercado, confira a janela analisada e as hipóteses testadas, compare os pagamentos e simule cenários. O monitor ao vivo funciona apenas quando ativado no navegador. A pesquisa não compra contratos e não indica entradas.
+
+## Histórico de versões
+
 # Synthetic Intelligence Lab v1.3 — pesquisa pública de mercados e preços
 
 Nova etapa de investigação: o workflow de coleta tenta consultar o catálogo público de até 11 símbolos (cinco de volatilidade e um representante de cada uma das seis famílias adicionais), e até dez propostas nominais de paridade por janela de meia hora. A tabela independente `study_quotes_v13` guarda observações de preços, sem credencial da corretora, ID da proposta, compras ou ordens. Limite: 30.000 observações; sem exclusão automática. O coletor histórico continua independente. São publicados apenas contagens, disponibilidade descritiva e uma referência matemática sob 50% de probabilidade; resultados pareados representam um tick posterior à captura e **não** a liquidação de um contrato ou lucro real. A investigação de novas famílias limita-se ao catálogo nesta fase: não presume disponibilidade binária ou oportunidade. Leia [documentação v1.3](PESQUISA_V13.md).
@@ -80,3 +88,4 @@ Ranking descritivo e painel integrado local: `python dashboard.py` gera dashboar
 
 ## v1.2 — pacote consolidado
 Comece por STATUS_FINAL.md e ATIVACAO.md. Execute python -m unittest -v (100 testes) e python pipeline.py --source controls --out output_demo para reproduzir a entrega offline. O comando aceita --source demo/local/cloud, --days 1..7, --end UTC alinhado a 1800 e --out. O padrão não requer API, conta ou depósito. Veja também python preflight.py, python validation.py e python learning.py. Relatórios reais devem ficar privados. A simulação financeira permanece fictícia e não é backtest de contratos. A versão v1.2 usa coleta histórica periódica; não afirma ter hospedagem ativa ou stream integrado. Os resultados de versões anteriores incluídos como arquivos históricos não devem ser confundidos com evidência desta versão.
+

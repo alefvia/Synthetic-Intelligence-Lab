@@ -1,8 +1,5 @@
 name: Recuperar intervalos das últimas 24 horas
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/recover.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,3 +32,4 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
           CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
+

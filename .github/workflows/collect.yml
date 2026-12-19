@@ -1,5 +1,8 @@
 name: Coleta historica gratuita
 on:
+  push:
+    branches: [main]
+    paths: ['docs/index.html', 'docs/decision.js', 'decision.py', 'decision_view.py', 'publish_status.py', '.github/workflows/collect.yml']
   schedule:
     - cron: '7,37 * * * *'
   workflow_dispatch:
@@ -36,8 +39,27 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
           CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
+      - name: Atualizar análise e simulações agregadas
+        run: python decision.py snapshot
+        env:
+          FREE_PLAN_CONFIRMED: ${{ vars.FREE_PLAN_CONFIRMED }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
       - name: Gerar painel somente com agregados validados
         run: python publish_status.py --run-id "$GITHUB_RUN_ID"
+      - name: Verificar integridade do diagnóstico
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('public_site/decision_status.json'))
+          if d.get('state')=='BLOQUEADO':
+              print('::warning::Diagnóstico indisponível, apenas a coleta foi validada')
+          else:
+              for m in d['markets']:
+                  a=m['audit'] or {}
+                  print(m['symbol'],m['state'],m['quotes'],{k:a.get(k) for k in ['computed','inconclusive','no_evidence','anomalies','model']})
+          PY
       - name: Preparar Pages
         uses: actions/configure-pages@v5
       - name: Empacotar somente o painel e resumo
@@ -60,3 +82,4 @@ jobs:
       - name: Publicar resumo no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+

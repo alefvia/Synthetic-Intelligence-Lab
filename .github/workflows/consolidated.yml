@@ -32,6 +32,13 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
           CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
+      - name: Guardar auditoria agregada para a próxima publicação
+        run: python decision.py record-audit
+        env:
+          FREE_PLAN_CONFIRMED: ${{ vars.FREE_PLAN_CONFIRMED }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
       - name: Resumo agregado (sem dados brutos)
         run: |
           python - <<'PY'
@@ -41,3 +48,4 @@ jobs:
               f.write('## Auditoria exploratória — sem operações financeiras\n\n')
               for k,v in z.items(): f.write(f'- {k}: {v}\n')
           PY
+

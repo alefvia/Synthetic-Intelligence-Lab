@@ -134,11 +134,22 @@ def main():
         from market_study import blocked
         study_clean=sanitize_study(blocked())
     page=render_study(page,study_clean)
+    import decision_view as dv
+    try:
+        decision=dv.sanitize(json.loads(Path("decision_status.json").read_text()))
+        if decision["window_end"]!=clean["end_utc_epoch"]: raise ValueError("Wrong window")
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,IndexError):
+        decision={"version":"1.4","source":dv.STUDY_SOURCE,"state":"BLOQUEADO"}
+        print("::warning::Diagnóstico v1.4 indisponível ou rejeitado")
+    page=dv.render(page,decision)
     # Refuse to package files from any pre-existing directory.
     args.out.mkdir(parents=True, exist_ok=False)
+    (args.out / "decision.js").write_bytes((args.template.parent / "decision.js").read_bytes())
+    (args.out / "decision_status.json").write_text(json.dumps(decision,ensure_ascii=False),encoding="utf-8")
     (args.out / "index.html").write_text(page, encoding="utf-8")
     (args.out / "status.json").write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
     (args.out / "study_status.json").write_text(json.dumps(study_clean,ensure_ascii=False,indent=2),encoding="utf-8")
 
 if __name__ == "__main__":
     main()
+
