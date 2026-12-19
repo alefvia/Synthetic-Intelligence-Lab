@@ -19,4 +19,4 @@ jobs:
       - name: Executar testes de unidade
         run: python -m unittest discover -v
       - name: Verificar acesso publico de leitura a Deriv
-        run: python preflight.py
+        run: python preflight.py --require-live

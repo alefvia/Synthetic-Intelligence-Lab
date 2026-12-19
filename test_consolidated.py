@@ -55,7 +55,7 @@ class AdditionalTests(unittest.TestCase):
    if ok:self.assertEqual(get_history('X',0),[[0,'1.200']])
    else:
     with self.assertRaises(RuntimeError):get_history('X',0)
-  self.assertTrue(fake.closed);self.assertEqual(fake.request['ticks_history'],'X');self.assertNotIn('authorize',fake.request)
+  self.assertTrue(fake.closed);self.assertEqual(fake.request['ticks_history'],'X');self.assertNotIn('authorize',fake.request);self.assertEqual(fake.request['end'],str(STEP-1));self.assertNotIn('adjust_start_time',fake.request)
  def test_20_empty_report(self):
   r=run(self.db,86400,1,'FICTICIO');z=summary(r);self.assertEqual(z['available_tests'],0);self.assertEqual(z['states']['INCONCLUSIVO'],200);self.assertEqual(z['ticks'],0)
  def test_21_invalid_window(self):
@@ -74,6 +74,12 @@ class AdditionalTests(unittest.TestCase):
  def test_27_preflight_blocked(self):
   with patch('preflight.socket.getaddrinfo',side_effect=OSError),patch('preflight.importlib.util.find_spec',return_value=None):
    r=report();self.assertFalse(r['network_dns']);self.assertEqual(r['api'],{})
+ def test_29_preflight_complete(self):
+  with patch('preflight.socket.getaddrinfo'),patch('preflight.importlib.util.find_spec',return_value=True),patch('preflight.get_history',return_value=[[1,'1.0']]):
+   self.assertTrue(report()['api_complete'])
+ def test_30_preflight_api_error(self):
+  with patch('preflight.socket.getaddrinfo'),patch('preflight.importlib.util.find_spec',return_value=True),patch('preflight.get_history',side_effect=RuntimeError('Deriv API error: InvalidParameters')):
+   r=report();self.assertFalse(r['api_complete']);self.assertEqual(r['api'][SYMBOLS[0]]['api_error'],'Deriv API error: InvalidParameters')
  def test_28_integrity(self):
   save(self.db,SYMBOLS[0],0,fixture(SYMBOLS[0],0));self.db.query("UPDATE blocks SET sha='bad'")
   with self.assertRaises(ValueError):run(self.db,86400,1,'FICTICIO')

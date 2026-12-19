@@ -47,9 +47,12 @@ def get_history(sym,start):
  import websocket
  ws=websocket.create_connection(URL,timeout=20)
  try:
-  ws.send(json.dumps({'ticks_history':sym,'style':'ticks','start':start,'end':start+STEP-1,'count':STEP,'adjust_start_time':0,'req_id':1}))
+  ws.send(json.dumps({'ticks_history':sym,'style':'ticks','start':start,'end':str(start+STEP-1),'count':STEP,'req_id':1}))
   msg=json.loads(ws.recv(),parse_float=Decimal)
-  if msg.get('error') or msg.get('msg_type')!='history' or msg.get('req_id',msg.get('echo_req',{}).get('req_id'))!=1: raise RuntimeError('History unavailable or unexpected response')
+  if msg.get('error'):
+   code=str(msg['error'].get('code','Unknown'))
+   raise RuntimeError('Deriv API error: '+(code if re.fullmatch(r'[A-Za-z0-9_]{1,80}',code) else 'Unknown'))
+  if msg.get('msg_type')!='history' or msg.get('req_id',(msg.get('echo_req') or {}).get('req_id'))!=1: raise RuntimeError('History unavailable or unexpected response')
   return normalize(msg,start)
  finally: ws.close()
 def fixture(sym,start):
