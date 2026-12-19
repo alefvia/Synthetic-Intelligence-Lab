@@ -64,19 +64,81 @@ def render(template, data):
 <script>if(Date.now()/1000-{data["end_utc_epoch"]}>5400)document.getElementById("freshness").textContent="Atenção: esta janela terminou há mais de 90 minutos. Confira o histórico de execuções.";</script></section>'''
     return template.split(START, 1)[0] + START + section + END + template.split(END, 1)[1]
 
+STUDY_START="<!-- STUDY_STATUS_BEGIN -->"
+STUDY_END="<!-- STUDY_STATUS_END -->"
+STUDY_SOURCE="API PUBLICA - SOMENTE PESQUISA"
+
+def sanitize_study(report):
+    from market_study import FAMILIES, CAP_QUOTES
+    if report.get("version")!="1.3" or report.get("source")!=STUDY_SOURCE:
+        raise ValueError("Invalid study source")
+    state=report["state"]
+    if state not in ("VERIFICADO","PARCIAL","BLOQUEADO"): raise ValueError("Invalid study state")
+    stamp=checked_int(report["generated"],1)
+    if stamp>4102444800: raise ValueError("Invalid study date")
+    markets=report["markets"]
+    if not isinstance(markets,list) or len(markets)>11: raise ValueError("Invalid catalogue size")
+    seen=set()
+    clean=[]
+    for m in markets:
+        symbol=m["symbol"]
+        if not isinstance(symbol,str) or not re.fullmatch(r"[A-Za-z0-9_]{2,30}",symbol) or symbol in seen or m["family"] not in FAMILIES or m["state"] not in ("VERIFICADO","FALHA"):
+            raise ValueError("Invalid catalogue entry")
+        seen.add(symbol)
+        n=checked_int(m["all_types"]); digital=checked_int(m["digital_types"])
+        if digital>n or n>200: raise ValueError("Invalid catalogue counts")
+        clean.append({k:m[k] for k in ("symbol","family","state","digital_types","all_types")})
+    quotes,matched,new=(report[k] for k in ("quotes","matched","new_quotes"))
+    reference=report["neutral_reference_bp"]
+    if state=="BLOQUEADO":
+        if any(v is not None for v in (quotes,matched,new,reference)) or markets: raise ValueError("Invalid blocked study")
+    else:
+        quotes,matched,new=map(checked_int,(quotes,matched,new))
+        if matched>quotes or new>quotes or quotes>CAP_QUOTES or new>10: raise ValueError("Invalid observation totals")
+        if quotes==0 and reference is not None: raise ValueError("Missing source quotes")
+        if quotes>0 and (type(reference) is not int or not -10000<=reference<=10000000): raise ValueError("Invalid reference")
+    return dict(version="1.3",source=STUDY_SOURCE,generated=stamp,state=state,
+                markets=clean,quotes=quotes,matched=matched,new_quotes=new,
+                neutral_reference_bp=reference,failures=checked_int(report["failures"]))
+
+def render_study(template,data):
+    if template.count(STUDY_START)!=1 or template.count(STUDY_END)!=1 or template.index(STUDY_START)>=template.index(STUDY_END):
+        raise ValueError("Invalid study anchors")
+    def fmt(x): return "—" if x is None else br(x)
+    reference=data["neutral_reference_bp"]
+    label="—" if reference is None else f"{reference/100:+.2f}%".replace(".",",")
+    date=datetime.fromtimestamp(data["generated"],timezone.utc).astimezone(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y, %H:%M BRT")
+    rows="".join(f"<tr><td>{m['family']}</td><td>{m['symbol']}</td><td>{m['digital_types']}</td><td>{m['all_types']}</td><td>{m['state']}</td></tr>" for m in data["markets"])
+    table=f"<div class='scroll'><table><tr><th>Família</th><th>Símbolo</th><th>Tipos digitais</th><th>Total de tipos</th><th>Estado</th></tr>{rows}</table></div>" if rows else "<p>Catálogo ainda indisponível nesta execução.</p>"
+    section=f'''<section><h2>v1.3 — Pesquisa de mercados e preços</h2>
+<p>Atualização: {date} · Estado: {data["state"]}. Consultas públicas, sem conta de corretora, sem ordens.</p>
+<div class="grid"><article><small>Mercados consultados</small><strong>{len(data["markets"])}</strong></article><article><small>Cotações registradas</small><strong>{fmt(data["quotes"])}</strong></article><article><small>Amostras prospectivas pareadas</small><strong>{fmt(data["matched"])}</strong></article><article><small>Referência matemática com 50% de acertos</small><strong>{label}</strong></article></div>
+<p class="notice">A referência pressupõe probabilidade fixa de 50% e usa preços registrados; não é desempenho observado, previsão ou recomendação. O pareamento didático usa um tick posterior à captura, não a liquidação de um contrato.</p>
+{table}
+<p>Um símbolo por família adicional, para descoberta de tipos disponíveis; preços experimentais apenas de paridade nos cinco mercados de 1 segundo. Nenhuma família é declarada lucrativa, e catálogo não confirma disponibilidade de contratação. Falhas neste ciclo: {data["failures"]}.</p><p><a href="study_status.json">Resumo de pesquisa JSON</a></p></section>'''
+    return template.split(STUDY_START,1)[0]+STUDY_START+section+STUDY_END+template.split(STUDY_END,1)[1]
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--status", type=Path, default=Path("status.json"))
     p.add_argument("--template", type=Path, default=Path("docs/index.html"))
     p.add_argument("--out", type=Path, default=Path("public_site"))
     p.add_argument("--run-id", required=True)
+    p.add_argument("--study",type=Path,default=Path("study_status.json"))
     args = p.parse_args()
     clean = sanitize(json.loads(args.status.read_text()), args.run_id)
     page = render(args.template.read_text(), clean)
+    try:
+        study_clean=sanitize_study(json.loads(args.study.read_text()))
+    except (OSError, ValueError, KeyError, TypeError):
+        from market_study import blocked
+        study_clean=sanitize_study(blocked())
+    page=render_study(page,study_clean)
     # Refuse to package files from any pre-existing directory.
     args.out.mkdir(parents=True, exist_ok=False)
     (args.out / "index.html").write_text(page, encoding="utf-8")
     (args.out / "status.json").write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
+    (args.out / "study_status.json").write_text(json.dumps(study_clean,ensure_ascii=False,indent=2),encoding="utf-8")
 
 if __name__ == "__main__":
     main()

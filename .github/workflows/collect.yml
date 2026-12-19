@@ -29,6 +29,13 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
           CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
+      - name: Pesquisa pública de contratos e propostas v1.3
+        run: python market_study.py
+        env:
+          FREE_PLAN_CONFIRMED: ${{ vars.FREE_PLAN_CONFIRMED }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_DATABASE_ID: ${{ secrets.CF_DATABASE_ID }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN_V2 }}
       - name: Gerar painel somente com agregados validados
         run: python publish_status.py --run-id "$GITHUB_RUN_ID"
       - name: Preparar Pages

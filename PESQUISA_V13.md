@@ -1,0 +1,10 @@
+# Pesquisa v1.3 — escopo e método
+
+- Nenhuma operação financeira. API pública `active_symbols`, `contracts_for` e `proposal` (somente metadados). Não usa funções de compra, venda nem login. Os dez pedidos de proposta por ciclo são limitados aos cinco símbolos existentes, com dois tipos fixos de paridade e valores nominais; não são instruções de operação.
+- Até seis famílias novas: Skew Step, Range Break, Drift Switching, Boom, Crash e Step. Um representante por família, selecionado deterministicamente por símbolo entre nomes disponíveis. Descoberta não atesta que os índices possuem opções binárias ou alguma vantagem.
+- A referência matematicamente neutra agrega a metade dos pagamentos totais menos os custos registrados, divididos pelos custos; assume probabilidade 50%, não estima probabilidade real. A amostragem é descritiva, não independente.
+- Pareamento didático futuro: exige correspondência exata entre a cotação e o tick histórico de referência, sequência sem lacunas, e um tick pelo menos um segundo completo posterior à captura. O resultado não é a liquidação de um contrato de um tick. Não é backtest financeiro e não se publica retorno empírico.
+- Sem backfill de preços de contratos: não se imputam pagamentos passados. A primeira coleta não permite avaliar lucro. Erros e valores ausentes não são substituídos com dados fictícios. Limite de 30.000 observações, sem excluir ticks ou outras tabelas.
+- O painel mostra fontes separadas: coleta pública real, estudo agregado de propostas, demonstração fictícia. A rotina antiga mantém os 200 testes de hipótese e 10 modelos.
+- Critério de pesquisa futura: modelos pré-especificados, dados novos, custos e definição exata de resolução, controle de múltiplas comparações. Nenhuma recomendação ou compra.
+- Referências: [Active Symbols](https://developers.deriv.com/docs/data/active-symbols/), [Contracts For Symbol](https://developers.deriv.com/docs/data/contracts-for/), [Price Proposal](https://developers.deriv.com/docs/trading/proposal/), [CVM — alerta Deriv](https://www.gov.br/cvm/pt-br/assuntos/noticias/2023/cvm-alerta-para-atuacao-irregular-de-deriv-com-e-binary.com). 
