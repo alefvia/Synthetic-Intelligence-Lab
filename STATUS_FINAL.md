@@ -1,6 +1,10 @@
 # Relatório de entrega — Synthetic Intelligence Lab v1.2
 Data: 19/12/2026. Base: ZIP v1.1 fornecido pelo usuário. Escopo: pesquisa offline, coleta pública somente leitura; nenhuma aposta, credencial de corretora, contratação ou alteração de outro projeto.
 
+## Atualização v1.3 — 19/12/2026, 17:59 BRT
+
+Pesquisa pública de catálogo e preços implementada e publicada; consulte [PESQUISA_V13.md](PESQUISA_V13.md) para método, limites e evidências. 129 testes aprovados, 144.000 ticks persistidos, 9 mercados consultados, 10 propostas registradas, referência neutra de −3,50% sob 50% de acertos; nenhum pareamento real ainda. Nenhuma operação, vantagem validada ou serviço pago contratado.
+
 ## Atualização operacional — 19/12/2026, 17:34 BRT
 
 - [Execução coleta + publicação 50536326374](https://github.com/alefvia/Synthetic-Intelligence-Lab/actions/runs/50536326374): 111 testes aprovados; 108.000 ticks acumulados, 60 blocos, 21.600 ticks por mercado, 22,92% de cobertura de 24h, zero falhas e zero ausentes nos blocos persistidos. Janela encerrada em 17:30 BRT. Jobs collect e deploy concluídos com sucesso. Painel público conferido no navegador mostrando 108.000 ticks, sem dados brutos.
